@@ -1,0 +1,6 @@
+id=fcm-mtalk-relay-hosts
+name=FCM mtalk Relay Hosts
+version=v1.0
+versionCode=1
+author=fcm-mtalk-relay
+description=Point mtalk.google.com and alt1-8-mtalk.google.com to your own FCM relay server (see system/etc/hosts). Remove the module to revert.

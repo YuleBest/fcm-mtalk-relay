@@ -1,0 +1,16 @@
+# FCM mtalk relay: send GMS's push connection to your relay server instead
+# of whatever address local DNS hands out. Replace YOUR_SERVER_IP with the
+# public IP of the machine running relay/fcm-relay.py (or use
+# magisk-module/build.sh, which does the substitution for you).
+# Standard loopback entries are kept so nothing else changes.
+127.0.0.1 localhost
+::1 localhost ip6-localhost ip6-loopback
+YOUR_SERVER_IP mtalk.google.com
+YOUR_SERVER_IP alt1-mtalk.google.com
+YOUR_SERVER_IP alt2-mtalk.google.com
+YOUR_SERVER_IP alt3-mtalk.google.com
+YOUR_SERVER_IP alt4-mtalk.google.com
+YOUR_SERVER_IP alt5-mtalk.google.com
+YOUR_SERVER_IP alt6-mtalk.google.com
+YOUR_SERVER_IP alt7-mtalk.google.com
+YOUR_SERVER_IP alt8-mtalk.google.com

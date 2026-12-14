@@ -1,0 +1,20 @@
+[Unit]
+Description=FCM mtalk TCP relay (5228-5230 -> mtalk.google.com)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/fcm-relay/fcm-relay.py
+# Restrict who may use the relay (recommended). Mobile IPs rotate, so a
+# carrier range or /24 is usually more practical than a single /32.
+# Environment=FCM_RELAY_ALLOW=203.0.113.0/24
+Restart=always
+RestartSec=3
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
