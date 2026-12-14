@@ -19,9 +19,9 @@ FCM 推送靠 GMS 与 `mtalk.google.com:5228–5230` 之间的一条长连接。
 ## 方案
 
 ```
-┌─────────────┐   hosts: mtalk.google.com     ┌──────────────┐
-│  手机 (GMS)  │ ──────► 你的服务器 IP ──────► │  fcm-relay   │ ──► mtalk.google.com:5228-5230
-└─────────────┘        TCP 5228-5230           └──────────────┘        (服务器用正常 DNS 解析)
+┌─────────────┐    hosts: mtalk.google.com    ┌──────────────┐
+│  手机 (GMS) │ ──────► 你的服务器 IP ──────► │  fcm-relay   │ ──► mtalk.google.com:5228-5230
+└─────────────┘        TCP 5228-5230          └──────────────┘      (服务器用正常 DNS 解析)
 ```
 
 1. **服务器端**（`relay/`）：一个零依赖的 Python asyncio TCP 中继，监听 5228/5229/5230，逐连接解析 `mtalk.google.com` 并转发。带 systemd unit（DynamicUser 等沙箱加固）和可选的来源 IP 白名单。
